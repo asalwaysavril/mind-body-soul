@@ -1,0 +1,2 @@
+import PillarScreen from '../../src/components/PillarScreen';
+export default function Screen() { return <PillarScreen pillar="soul" />; }
