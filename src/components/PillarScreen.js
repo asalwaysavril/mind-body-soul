@@ -1,29 +1,32 @@
 import React from 'react';
-import { ScrollView, Text, StyleSheet } from 'react-native';
+import { ScrollView, Text, View, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { HABITS, PILLARS } from '../data/habits';
+import { PILLARS } from '../data/habits';
 import { useHabits } from '../store/HabitContext';
 import { toKey, prettyToday } from '../utils/dates';
 import HabitRow from './HabitRow';
+import AddHabitFab from './AddHabitFab';
 
 export default function PillarScreen({ pillar }) {
-  const { levelOf, cycle, dayScore } = useHabits();
+  const { habits, levelOf, cycle, dayScore } = useHabits();
   const p = PILLARS[pillar];
   const today = toKey(new Date());
-  const list = HABITS.filter((h) => h.pillar === pillar);
+  const list = habits.filter((h) => h.pillar === pillar);
   const pct = Math.round(dayScore(today, list) * 100);
 
   return (
     <SafeAreaView style={s.safe}>
-      <ScrollView contentContainerStyle={{ padding: 20 }}>
+      <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 110 }}>
         <Text style={[s.h1, { color: p.color }]}>{p.label}</Text>
         <Text style={s.date}>{p.sub} · {prettyToday()}</Text>
         <Text style={s.pct}>{pct}% today</Text>
+        {list.length === 0 && <Text style={s.hint}>No habits here yet. Tap + to add one.</Text>}
         {list.map((h) => (
           <HabitRow key={h.id} habit={h} level={levelOf(today, h.id)} onPress={() => cycle(today, h.id)} />
         ))}
         <Text style={s.hint}>Tap once = minimum, twice = full, three times = reset.</Text>
       </ScrollView>
+      <AddHabitFab defaultPillar={pillar} />
     </SafeAreaView>
   );
 }

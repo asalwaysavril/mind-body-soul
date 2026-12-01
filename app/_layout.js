@@ -9,7 +9,18 @@ export default function RootLayout() {
   return (
     <HabitProvider>
       <StatusBar style="light" />
-      <Stack screenOptions={{ headerShown: false }} />
+      <Stack screenOptions={{ headerShown: false }}>
+        <Stack.Screen
+          name="settings"
+          options={{
+            headerShown: true,
+            title: 'Customise habits',
+            headerStyle: { backgroundColor: '#0d0d1a' },
+            headerTintColor: '#fff',
+            headerShadowVisible: false,
+          }}
+        />
+      </Stack>
     </HabitProvider>
   );
 }
